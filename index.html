@@ -2028,6 +2028,1220 @@ section.work:has(.feature){
   }
 }
 
+
+/* =========================================================
+   V18 INDUSTRY + FOOTER REFINEMENT
+   Natural skill cloud, left-aligned experience text,
+   tighter title/description spacing, explicit email.
+   ========================================================= */
+
+/* Industry layout: centered on page, but left-aligned copy */
+#experience .experience{
+  grid-template-columns:minmax(430px,.95fr) minmax(560px,1.15fr)!important;
+  gap:58px!important;
+  align-items:center!important;
+}
+#experience .experience > div:first-child{
+  max-width:560px!important;
+  justify-self:center!important;
+  text-align:left!important;
+  padding:8px 0!important;
+}
+#experience .experience > div:first-child .role,
+#experience .experience > div:first-child h3,
+#experience .experience > div:first-child p{
+  text-align:left!important;
+  margin-left:0!important;
+  margin-right:0!important;
+}
+#experience .experience > div:first-child h3{
+  margin-top:5px!important;
+  margin-bottom:10px!important;
+}
+#experience .experience > div:first-child p{
+  margin-top:0!important;
+  margin-bottom:28px!important;
+  max-width:535px!important;
+}
+#experience .experience > div:first-child .role + h3 + p{
+  margin-top:8px!important;
+}
+
+/* Skill cloud: compact circular constellation with intentional typography */
+#experience .capabilities{
+  display:grid!important;
+  grid-template-columns:repeat(8,minmax(0,1fr))!important;
+  grid-template-rows:repeat(8,minmax(36px,auto))!important;
+  gap:6px 8px!important;
+  min-height:390px!important;
+  max-width:700px!important;
+  align-items:center!important;
+  justify-self:end!important;
+  padding:0!important;
+}
+#experience .capability,
+#experience .capability:nth-child(n){
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  text-align:center!important;
+  line-height:1.05!important;
+  white-space:normal!important;
+}
+
+/* top arc */
+#experience .capability:nth-child(1){grid-column:2 / 5;grid-row:1;font-size:18px!important}
+#experience .capability:nth-child(2){grid-column:5 / 9;grid-row:1;font-family:'Cormorant Garamond',serif!important;font-size:25px!important;font-style:italic}
+#experience .capability:nth-child(16){grid-column:4 / 7;grid-row:2;font-size:12px!important;color:var(--taupe)!important}
+
+/* upper-middle */
+#experience .capability:nth-child(3){grid-column:1 / 4;grid-row:3;font-size:15px!important}
+#experience .capability:nth-child(4){grid-column:6 / 9;grid-row:3;font-size:14px!important}
+#experience .capability:nth-child(6){grid-column:3 / 6;grid-row:3;font-size:16px!important}
+
+/* center */
+#experience .capability:nth-child(5){grid-column:1 / 4;grid-row:5;font-family:'Cormorant Garamond',serif!important;font-size:23px!important;font-style:italic;color:var(--accent)!important}
+#experience .capability:nth-child(15){grid-column:4 / 7;grid-row:4;font-size:14px!important}
+#experience .capability:nth-child(8){grid-column:6 / 9;grid-row:5;font-family:'Cormorant Garamond',serif!important;font-size:21px!important;font-style:italic}
+#experience .capability:nth-child(7){grid-column:2 / 5;grid-row:5;font-size:15px!important}
+
+/* lower-middle */
+#experience .capability:nth-child(14){grid-column:1 / 3;grid-row:6;font-size:13px!important}
+#experience .capability:nth-child(9){grid-column:3 / 5;grid-row:6;font-size:14px!important}
+#experience .capability:nth-child(11){grid-column:6 / 9;grid-row:6;font-size:14px!important}
+#experience .capability:nth-child(10){grid-column:1 / 4;grid-row:7;font-size:14px!important}
+#experience .capability:nth-child(12){grid-column:4 / 7;grid-row:7;font-family:'Cormorant Garamond',serif!important;font-size:19px!important;font-style:italic}
+#experience .capability:nth-child(13){grid-column:6 / 9;grid-row:8;font-size:13px!important}
+
+/* soften the circle by nudging a few terms */
+#experience .capability:nth-child(1){transform:translateY(6px)!important}
+#experience .capability:nth-child(2){transform:translate(-6px,4px)!important}
+#experience .capability:nth-child(3){transform:translate(10px,-2px)!important}
+#experience .capability:nth-child(4){transform:translate(-6px,-3px)!important}
+#experience .capability:nth-child(5){transform:translate(8px,0)!important}
+#experience .capability:nth-child(8){transform:translate(-8px,0)!important}
+#experience .capability:nth-child(10){transform:translate(12px,-2px)!important}
+#experience .capability:nth-child(13){transform:translate(-12px,-4px)!important}
+
+/* Email fits the same contact line */
+.footer-email{
+  text-transform:none!important;
+  letter-spacing:0!important;
+  font-size:11px!important;
+  font-weight:500!important;
+}
+
+/* Responsive */
+@media(max-width:1050px){
+  #experience .experience{
+    grid-template-columns:1fr!important;
+    gap:38px!important;
+  }
+  #experience .experience > div:first-child{
+    max-width:680px!important;
+    justify-self:center!important;
+  }
+  #experience .capabilities{
+    justify-self:center!important;
+    max-width:720px!important;
+  }
+}
+@media(max-width:700px){
+  #experience .capabilities{
+    display:flex!important;
+    min-height:0!important;
+    max-width:none!important;
+    flex-wrap:wrap!important;
+    justify-content:flex-start!important;
+    gap:12px 18px!important;
+  }
+  #experience .capability,
+  #experience .capability:nth-child(n){
+    display:inline!important;
+    transform:none!important;
+    font-family:'DM Sans',sans-serif!important;
+    font-size:14px!important;
+    font-style:normal!important;
+    color:var(--ink)!important;
+    text-align:left!important;
+  }
+}
+
+
+/* =========================================================
+   V20 FIX
+   Grey hero separator + stable non-overlapping skill cloud.
+   ========================================================= */
+
+/* Keep the cover separator GREY, matching the footer separator. */
+.hero-eyebrow-dot{
+  display:inline!important;
+  width:auto!important;
+  height:auto!important;
+  border-radius:0!important;
+  background:none!important;
+  color:var(--line)!important;
+  font-family:'DM Sans',sans-serif!important;
+  font-size:15px!important;
+  line-height:1!important;
+  margin:0 5px!important;
+  transform:none!important;
+  opacity:1!important;
+}
+
+/* Subtle metrics context */
+.metrics-note{
+  margin:14px 0 0!important;
+  font-family:'DM Sans',sans-serif!important;
+  font-size:10px!important;
+  line-height:1.5!important;
+  color:var(--taupe)!important;
+}
+
+/*
+  Stable circular constellation:
+  use grid areas, not absolute positioning.
+  This preserves the cloudy/circular silhouette without any collisions.
+*/
+#experience .capabilities{
+  position:relative!important;
+  display:grid!important;
+  grid-template-columns:repeat(12,minmax(0,1fr))!important;
+  grid-template-rows:repeat(7,52px)!important;
+  gap:5px 8px!important;
+  width:100%!important;
+  max-width:700px!important;
+  height:auto!important;
+  min-height:390px!important;
+  justify-self:end!important;
+  align-items:center!important;
+  padding:0!important;
+  margin:0!important;
+  overflow:visible!important;
+}
+#experience .capability,
+#experience .capability:nth-child(n){
+  position:static!important;
+  left:auto!important;
+  right:auto!important;
+  top:auto!important;
+  bottom:auto!important;
+  transform:none!important;
+  margin:0!important;
+  display:block!important;
+  width:auto!important;
+  white-space:normal!important;
+  text-align:center!important;
+  line-height:1.05!important;
+}
+
+/* Top of cloud */
+#experience .capability:nth-child(1){
+  grid-column:3 / 7!important; grid-row:1!important;
+  font-size:18px!important;
+}
+#experience .capability:nth-child(2){
+  grid-column:8 / 12!important; grid-row:1!important;
+  font-family:'Cormorant Garamond',serif!important;
+  font-size:25px!important; font-style:italic!important;
+}
+#experience .capability:nth-child(16){
+  grid-column:6 / 9!important; grid-row:2!important;
+  font-size:12px!important; color:var(--taupe)!important;
+}
+
+/* Upper ring */
+#experience .capability:nth-child(3){
+  grid-column:1 / 5!important; grid-row:2!important;
+  font-size:15px!important;
+}
+#experience .capability:nth-child(6){
+  grid-column:4 / 8!important; grid-row:3!important;
+  font-size:16px!important;
+}
+#experience .capability:nth-child(4){
+  grid-column:9 / 13!important; grid-row:2!important;
+  font-size:14px!important;
+}
+
+/* Middle ring */
+#experience .capability:nth-child(5){
+  grid-column:1 / 4!important; grid-row:4!important;
+  font-family:'Cormorant Garamond',serif!important;
+  font-size:23px!important; font-style:italic!important;
+  color:var(--accent)!important;
+}
+#experience .capability:nth-child(15){
+  grid-column:5 / 8!important; grid-row:4!important;
+  font-size:14px!important;
+}
+#experience .capability:nth-child(8){
+  grid-column:9 / 13!important; grid-row:4!important;
+  font-family:'Cormorant Garamond',serif!important;
+  font-size:21px!important; font-style:italic!important;
+}
+
+/* Lower ring */
+#experience .capability:nth-child(7){
+  grid-column:2 / 5!important; grid-row:5!important;
+  font-size:15px!important;
+}
+#experience .capability:nth-child(9){
+  grid-column:5 / 8!important; grid-row:5!important;
+  font-size:14px!important;
+}
+#experience .capability:nth-child(11){
+  grid-column:9 / 13!important; grid-row:5!important;
+  font-size:14px!important;
+}
+
+/* Bottom arc */
+#experience .capability:nth-child(14){
+  grid-column:1 / 4!important; grid-row:6!important;
+  font-size:13px!important;
+}
+#experience .capability:nth-child(10){
+  grid-column:3 / 6!important; grid-row:7!important;
+  font-size:14px!important;
+}
+#experience .capability:nth-child(12){
+  grid-column:6 / 10!important; grid-row:7!important;
+  font-family:'Cormorant Garamond',serif!important;
+  font-size:20px!important; font-style:italic!important;
+}
+#experience .capability:nth-child(13){
+  grid-column:10 / 13!important; grid-row:6!important;
+  font-size:13px!important;
+}
+
+/* Keep experience copy left aligned and tight to headings */
+#experience .experience > div:first-child{
+  text-align:left!important;
+}
+#experience .experience > div:first-child .role,
+#experience .experience > div:first-child h3,
+#experience .experience > div:first-child p{
+  text-align:left!important;
+}
+#experience .experience > div:first-child h3{
+  margin-top:5px!important;
+  margin-bottom:8px!important;
+}
+#experience .experience > div:first-child p{
+  margin-top:0!important;
+  margin-bottom:28px!important;
+}
+
+/* Footer email stays on same line and understated */
+.footer-email{
+  text-transform:none!important;
+  letter-spacing:0!important;
+  font-size:11px!important;
+  font-weight:500!important;
+}
+
+@media(max-width:1050px){
+  #experience .capabilities{
+    justify-self:center!important;
+    max-width:700px!important;
+  }
+}
+@media(max-width:700px){
+  #experience .capabilities{
+    display:flex!important;
+    min-height:0!important;
+    flex-wrap:wrap!important;
+    justify-content:flex-start!important;
+    gap:12px 18px!important;
+  }
+  #experience .capability,
+  #experience .capability:nth-child(n){
+    position:static!important;
+    font-family:'DM Sans',sans-serif!important;
+    font-size:14px!important;
+    font-style:normal!important;
+    color:var(--ink)!important;
+    text-align:left!important;
+  }
+  #experience .capability:nth-child(5){
+    color:var(--accent)!important;
+  }
+}
+
+
+/* =========================================================
+   V22
+   Built directly from V20.
+   Keep V20 experience placement exactly as-is.
+   Only re-arrange the skill cloud into a looser, more organic scatter.
+   ========================================================= */
+
+/* Do NOT move the Makeup by Mario / Cal Poly block from V20. */
+#experience .experience{
+  margin-top:0!important;
+}
+#experience .experience > div:first-child{
+  padding-top:0!important;
+}
+
+/* Organic scattered skill cloud */
+#experience .capabilities{
+  position:relative!important;
+  display:block!important;
+  width:100%!important;
+  max-width:700px!important;
+  height:390px!important;
+  min-height:390px!important;
+  justify-self:end!important;
+  padding:0!important;
+  margin:0!important;
+  overflow:visible!important;
+}
+
+#experience .capability,
+#experience .capability:nth-child(n){
+  position:absolute!important;
+  display:block!important;
+  white-space:nowrap!important;
+  line-height:1!important;
+  margin:0!important;
+  text-align:center!important;
+  transform:none!important;
+}
+
+/* intentionally irregular, airy placement */
+#experience .capability:nth-child(1){
+  left:31%!important; top:5%!important;
+  font-size:18px!important;
+}
+#experience .capability:nth-child(2){
+  right:3%!important; top:8%!important;
+  font-family:'Cormorant Garamond',serif!important;
+  font-size:25px!important; font-style:italic!important;
+}
+#experience .capability:nth-child(3){
+  left:6%!important; top:24%!important;
+  font-size:15px!important;
+}
+#experience .capability:nth-child(4){
+  right:1%!important; top:28%!important;
+  font-size:14px!important;
+}
+#experience .capability:nth-child(5){
+  left:2%!important; top:46%!important;
+  font-family:'Cormorant Garamond',serif!important;
+  font-size:23px!important; font-style:italic!important;
+  color:var(--accent)!important;
+}
+#experience .capability:nth-child(6){
+  left:38%!important; top:30%!important;
+  font-size:16px!important;
+}
+#experience .capability:nth-child(7){
+  left:18%!important; top:61%!important;
+  font-size:15px!important;
+}
+#experience .capability:nth-child(8){
+  right:4%!important; top:51%!important;
+  font-family:'Cormorant Garamond',serif!important;
+  font-size:21px!important; font-style:italic!important;
+}
+#experience .capability:nth-child(9){
+  left:46%!important; top:60%!important;
+  font-size:14px!important;
+}
+#experience .capability:nth-child(10){
+  left:11%!important; top:82%!important;
+  font-size:14px!important;
+}
+#experience .capability:nth-child(11){
+  right:7%!important; top:68%!important;
+  font-size:14px!important;
+}
+#experience .capability:nth-child(12){
+  left:48%!important; top:80%!important;
+  font-family:'Cormorant Garamond',serif!important;
+  font-size:20px!important; font-style:italic!important;
+}
+#experience .capability:nth-child(13){
+  right:0%!important; top:88%!important;
+  font-size:13px!important;
+}
+#experience .capability:nth-child(14){
+  left:1%!important; top:72%!important;
+  font-size:13px!important;
+}
+#experience .capability:nth-child(15){
+  left:61%!important; top:43%!important;
+  font-size:14px!important;
+}
+#experience .capability:nth-child(16){
+  left:55%!important; top:16%!important;
+  font-size:12px!important;
+  color:var(--taupe)!important;
+}
+
+/* tiny intentional nudges, still no collisions */
+#experience .capability:nth-child(1){transform:rotate(-1deg)!important}
+#experience .capability:nth-child(2){transform:rotate(1deg)!important}
+#experience .capability:nth-child(5){transform:rotate(-2deg)!important}
+#experience .capability:nth-child(8){transform:rotate(1deg)!important}
+#experience .capability:nth-child(12){transform:rotate(-1deg)!important}
+
+/* Mobile fallback remains clean */
+@media(max-width:700px){
+  #experience .capabilities{
+    height:auto!important;
+    min-height:0!important;
+    display:flex!important;
+    flex-wrap:wrap!important;
+    justify-content:flex-start!important;
+    gap:12px 18px!important;
+  }
+  #experience .capability,
+  #experience .capability:nth-child(n){
+    position:static!important;
+    white-space:normal!important;
+    transform:none!important;
+    font-family:'DM Sans',sans-serif!important;
+    font-size:14px!important;
+    font-style:normal!important;
+    color:var(--ink)!important;
+    text-align:left!important;
+  }
+  #experience .capability:nth-child(5){
+    color:var(--accent)!important;
+  }
+}
+
+
+/* V23 final skill-cloud micro-adjustments only */
+#experience .capability:nth-child(6){
+  left:32%!important;
+  top:36%!important;
+}
+#experience .capability:nth-child(16){
+  left:49%!important;
+  top:23%!important;
+}
+#experience .capability:nth-child(15){
+  left:57%!important;
+  top:43%!important;
+}
+#experience .capability:nth-child(10){
+  left:19%!important;
+  top:82%!important;
+}
+
+
+/* V24 skill-cloud micro-adjustments only */
+
+/* All skills face straight ahead. Preserve typography, remove rotation. */
+#experience .capability,
+#experience .capability:nth-child(n){
+  transform:none!important;
+}
+
+/* Beauty Product Development: slightly left */
+#experience .capability:nth-child(1){
+  left:28%!important;
+}
+
+/* Competitive Research: slightly farther left */
+#experience .capability:nth-child(6){
+  left:28%!important;
+}
+
+/* Travel Storytelling: slightly farther left */
+#experience .capability:nth-child(7){
+  left:14%!important;
+}
+
+/* Content Creation: slightly down and farther right */
+#experience .capability:nth-child(10){
+  left:24%!important;
+  top:85%!important;
+}
+
+
+/* =========================================================
+   V25 INDUSTRY INSIDER REFINEMENT
+   Real portfolio edit. No icons, no new fonts, no new colors.
+   Smaller centered editorial skill composition.
+   ========================================================= */
+
+#experience .experience{
+  grid-template-columns:minmax(0, 0.92fr) minmax(420px, 1.08fr)!important;
+  column-gap:72px!important;
+  align-items:center!important;
+}
+
+/* Keep the Makeup by Mario / Cal Poly block exactly in the established style. */
+#experience .experience > div:first-child{
+  text-align:left!important;
+}
+
+/* Compact, intentional typographic composition */
+#experience .capabilities{
+  position:relative!important;
+  display:grid!important;
+  grid-template-columns:repeat(3, minmax(0, 1fr))!important;
+  width:min(100%, 590px)!important;
+  max-width:590px!important;
+  height:auto!important;
+  min-height:0!important;
+  justify-self:center!important;
+  align-self:center!important;
+  gap:30px 24px!important;
+  padding:8px 0!important;
+  margin:0 auto!important;
+  overflow:visible!important;
+}
+
+#experience .capability,
+#experience .capability:nth-child(n){
+  position:static!important;
+  inset:auto!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-height:34px!important;
+  margin:0!important;
+  padding:0!important;
+  transform:none!important;
+  white-space:normal!important;
+  text-align:center!important;
+  color:var(--ink)!important;
+  font-family:'DM Sans',sans-serif!important;
+  font-size:14px!important;
+  font-style:normal!important;
+  font-weight:500!important;
+  line-height:1.12!important;
+  letter-spacing:-.025em!important;
+}
+
+/* Editorial serif moments use only the portfolio's existing serif. */
+#experience .capability:nth-child(2),
+#experience .capability:nth-child(5),
+#experience .capability:nth-child(8){
+  font-family:'Cormorant Garamond',serif!important;
+  font-size:21px!important;
+  font-style:italic!important;
+  font-weight:500!important;
+}
+
+/* Keep Beauty Trends as the single pink skill accent. */
+#experience .capability:nth-child(5){
+  color:var(--accent)!important;
+}
+
+/* Slight hierarchy without making the block oversized. */
+#experience .capability:nth-child(1){
+  font-size:16px!important;
+  font-weight:600!important;
+}
+#experience .capability:nth-child(10){
+  font-size:15px!important;
+  font-weight:600!important;
+}
+
+@media(max-width:900px){
+  #experience .experience{
+    grid-template-columns:1fr!important;
+    row-gap:44px!important;
+  }
+  #experience .capabilities{
+    width:min(100%, 560px)!important;
+    grid-template-columns:repeat(2, minmax(0, 1fr))!important;
+    gap:24px 20px!important;
+    justify-self:start!important;
+    margin:0!important;
+  }
+}
+
+@media(max-width:600px){
+  #experience .capabilities{
+    display:grid!important;
+    grid-template-columns:1fr 1fr!important;
+    gap:20px 14px!important;
+  }
+  #experience .capability,
+  #experience .capability:nth-child(n){
+    position:static!important;
+    font-size:13px!important;
+    text-align:left!important;
+    justify-content:flex-start!important;
+  }
+  #experience .capability:nth-child(2),
+  #experience .capability:nth-child(5),
+  #experience .capability:nth-child(8){
+    font-family:'Cormorant Garamond',serif!important;
+    font-size:18px!important;
+    font-style:italic!important;
+  }
+  #experience .capability:nth-child(5){
+    color:var(--accent)!important;
+  }
+}
+
+
+/* =========================================================
+   V26 INDUSTRY INSIDER
+   Simpler, resume-like layout using only existing portfolio styles.
+   ========================================================= */
+
+#experience .section-description{
+  margin-bottom:28px!important;
+}
+
+/* Bring the experience/education block upward and keep it easy to scan. */
+#experience .experience{
+  display:grid!important;
+  grid-template-columns:1fr!important;
+  gap:34px!important;
+  margin-top:0!important;
+  align-items:start!important;
+}
+
+#experience .experience > div:first-child{
+  max-width:760px!important;
+  justify-self:start!important;
+  padding:0!important;
+  text-align:left!important;
+}
+
+#experience .experience > div:first-child .role,
+#experience .experience > div:first-child h3,
+#experience .experience > div:first-child p{
+  text-align:left!important;
+}
+
+#experience .experience > div:first-child h3{
+  margin-top:5px!important;
+  margin-bottom:8px!important;
+}
+
+#experience .experience > div:first-child p{
+  margin-top:0!important;
+  margin-bottom:24px!important;
+  max-width:720px!important;
+}
+
+/* Skills become a clean resume-style list at the bottom. */
+#experience .capabilities{
+  position:static!important;
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  width:100%!important;
+  max-width:none!important;
+  min-height:0!important;
+  height:auto!important;
+  margin:4px 0 0!important;
+  padding:26px 0 0!important;
+  border-top:1px solid var(--line)!important;
+  gap:14px 28px!important;
+  overflow:visible!important;
+}
+
+#experience .capability,
+#experience .capability:nth-child(n){
+  position:static!important;
+  inset:auto!important;
+  display:block!important;
+  min-height:0!important;
+  margin:0!important;
+  padding:0 0 8px!important;
+  transform:none!important;
+  white-space:normal!important;
+  text-align:left!important;
+  justify-content:flex-start!important;
+  color:var(--ink)!important;
+  font-family:'DM Sans',sans-serif!important;
+  font-size:13px!important;
+  font-style:normal!important;
+  font-weight:500!important;
+  line-height:1.35!important;
+  letter-spacing:-.015em!important;
+  border-bottom:1px solid rgba(0,0,0,.06)!important;
+}
+
+/* Keep one subtle accent, but make the whole section mostly uniform/professional. */
+#experience .capability:nth-child(5){
+  color:var(--accent)!important;
+  font-family:'DM Sans',sans-serif!important;
+  font-style:normal!important;
+  font-size:13px!important;
+  font-weight:600!important;
+}
+
+@media(max-width:800px){
+  #experience .capabilities{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+}
+
+@media(max-width:520px){
+  #experience .capabilities{
+    grid-template-columns:1fr!important;
+    gap:10px!important;
+  }
+}
+
+
+/* =========================================================
+   V27 INDUSTRY INSIDER
+   Separate, clean skills section inspired by the site's
+   By the Numbers + editor's-note structure.
+   ========================================================= */
+
+#experience .experience{
+  display:block!important;
+  margin-top:0!important;
+}
+
+#experience .experience > div:first-child{
+  max-width:760px!important;
+  padding:0!important;
+  margin-bottom:42px!important;
+}
+
+.skills-section{
+  width:100%!important;
+  margin-top:8px!important;
+  padding:26px 0 6px!important;
+  border-top:1px solid var(--line)!important;
+}
+
+.skills-heading{
+  display:grid!important;
+  grid-template-columns:190px minmax(0,1fr)!important;
+  gap:28px!important;
+  align-items:start!important;
+  margin-bottom:24px!important;
+}
+
+.skills-kicker{
+  font-family:'Cormorant Garamond',serif!important;
+  font-size:17px!important;
+  line-height:1.1!important;
+  font-style:italic!important;
+  font-weight:500!important;
+  color:var(--accent)!important;
+}
+
+.skills-intro{
+  margin:0!important;
+  max-width:560px!important;
+  font-family:'DM Sans',sans-serif!important;
+  font-size:12px!important;
+  line-height:1.6!important;
+  color:var(--taupe)!important;
+}
+
+#experience .capabilities{
+  position:static!important;
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  width:100%!important;
+  max-width:none!important;
+  min-height:0!important;
+  height:auto!important;
+  margin:0!important;
+  padding:0!important;
+  gap:0!important;
+  border-top:1px solid var(--ink)!important;
+  border-bottom:1px solid var(--ink)!important;
+  overflow:visible!important;
+}
+
+#experience .capability,
+#experience .capability:nth-child(n){
+  position:static!important;
+  inset:auto!important;
+  display:flex!important;
+  align-items:center!important;
+  min-height:54px!important;
+  margin:0!important;
+  padding:0 18px!important;
+  transform:none!important;
+  white-space:normal!important;
+  text-align:left!important;
+  justify-content:flex-start!important;
+  color:var(--ink)!important;
+  font-family:'DM Sans',sans-serif!important;
+  font-size:12px!important;
+  font-style:normal!important;
+  font-weight:500!important;
+  line-height:1.35!important;
+  letter-spacing:-.01em!important;
+  border-right:1px solid var(--line)!important;
+  border-bottom:1px solid var(--line)!important;
+  background:transparent!important;
+}
+
+#experience .capability:nth-child(3n){
+  border-right:0!important;
+}
+
+/* Remove the bottom border from the final row where possible. */
+#experience .capability:nth-last-child(-n+3){
+  border-bottom:0!important;
+}
+
+/* One quiet accent only, consistent with the rest of the site. */
+#experience .capability:nth-child(5){
+  color:var(--accent)!important;
+  font-weight:600!important;
+}
+
+@media(max-width:800px){
+  .skills-heading{
+    grid-template-columns:1fr!important;
+    gap:8px!important;
+  }
+  #experience .capabilities{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+  #experience .capability:nth-child(3n){
+    border-right:1px solid var(--line)!important;
+  }
+  #experience .capability:nth-child(2n){
+    border-right:0!important;
+  }
+  #experience .capability:nth-last-child(-n+3){
+    border-bottom:1px solid var(--line)!important;
+  }
+  #experience .capability:nth-last-child(-n+2){
+    border-bottom:0!important;
+  }
+}
+
+@media(max-width:520px){
+  #experience .capabilities{
+    grid-template-columns:1fr!important;
+  }
+  #experience .capability,
+  #experience .capability:nth-child(n){
+    border-right:0!important;
+    border-bottom:1px solid var(--line)!important;
+    min-height:48px!important;
+    padding:0 4px!important;
+  }
+  #experience .capability:last-child{
+    border-bottom:0!important;
+  }
+}
+
+
+/* =========================================================
+   V28 SKILLS SECTION
+   Smaller overall footprint + skills distributed evenly
+   across the full available width.
+   ========================================================= */
+
+.skills-section{
+  margin-top:2px!important;
+  padding:18px 0 2px!important;
+}
+
+.skills-heading{
+  grid-template-columns:160px minmax(0,1fr)!important;
+  gap:18px!important;
+  margin-bottom:16px!important;
+}
+
+.skills-kicker{
+  font-size:15px!important;
+}
+
+.skills-intro{
+  max-width:520px!important;
+  font-size:11px!important;
+  line-height:1.5!important;
+}
+
+/* Spread the skills evenly across the full width */
+#experience .capabilities{
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  width:100%!important;
+  max-width:none!important;
+  margin:0!important;
+  padding:0!important;
+}
+
+#experience .capability,
+#experience .capability:nth-child(n){
+  min-height:44px!important;
+  padding:0 14px!important;
+  font-size:11px!important;
+  justify-content:center!important;
+  text-align:center!important;
+}
+
+/* 4-column borders */
+#experience .capability:nth-child(3n){
+  border-right:1px solid var(--line)!important;
+}
+#experience .capability:nth-child(4n){
+  border-right:0!important;
+}
+
+/* Last row cleanup */
+#experience .capability:nth-last-child(-n+3){
+  border-bottom:1px solid var(--line)!important;
+}
+#experience .capability:nth-last-child(-n+4){
+  border-bottom:0!important;
+}
+
+@media(max-width:900px){
+  #experience .capabilities{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+  #experience .capability:nth-child(4n){
+    border-right:1px solid var(--line)!important;
+  }
+  #experience .capability:nth-child(2n){
+    border-right:0!important;
+  }
+  #experience .capability:nth-last-child(-n+4){
+    border-bottom:1px solid var(--line)!important;
+  }
+  #experience .capability:nth-last-child(-n+2){
+    border-bottom:0!important;
+  }
+}
+
+@media(max-width:520px){
+  .skills-heading{
+    grid-template-columns:1fr!important;
+    gap:6px!important;
+  }
+  #experience .capabilities{
+    grid-template-columns:1fr!important;
+  }
+  #experience .capability,
+  #experience .capability:nth-child(n){
+    min-height:42px!important;
+    text-align:left!important;
+    justify-content:flex-start!important;
+    border-right:0!important;
+    border-bottom:1px solid var(--line)!important;
+  }
+  #experience .capability:last-child{
+    border-bottom:0!important;
+  }
+}
+
+
+/* =========================================================
+   V35 COMPACT SKILLS SECTION
+   Based directly on V28.
+   Keep the V28 look, remove only the harsh black outer rules,
+   and make the section significantly more compact vertically.
+   ========================================================= */
+
+#experience .experience > div:first-child{
+  margin-bottom:30px!important;
+}
+
+.skills-section{
+  margin-top:0!important;
+  padding:14px 0 0!important;
+}
+
+.skills-heading{
+  margin-bottom:12px!important;
+}
+
+/* Remove only the harsh outer black outline from V28 */
+#experience .capabilities{
+  border-top:0!important;
+  border-bottom:0!important;
+  margin:0!important;
+  padding:0!important;
+}
+
+/* Keep the soft gray internal separators, but make rows slimmer */
+#experience .capability,
+#experience .capability:nth-child(n){
+  min-height:34px!important;
+  padding-top:0!important;
+  padding-bottom:0!important;
+  font-size:11px!important;
+  line-height:1.15!important;
+  border-right:1px solid var(--line)!important;
+  border-bottom:1px solid var(--line)!important;
+}
+
+/* V28 desktop remains 4 columns */
+#experience .capability:nth-child(4n){
+  border-right:0!important;
+}
+
+/* No gray rule under the final row */
+#experience .capability:nth-last-child(-n+4){
+  border-bottom:0!important;
+}
+
+/* Pull the rest of the page upward after skills */
+#experience{
+  padding-bottom:30px!important;
+}
+#experience + section{
+  padding-top:34px!important;
+}
+
+@media(max-width:900px){
+  #experience .capability:nth-child(n){
+    border-right:1px solid var(--line)!important;
+  }
+  #experience .capability:nth-child(2n){
+    border-right:0!important;
+  }
+  #experience .capability:nth-last-child(-n+4){
+    border-bottom:1px solid var(--line)!important;
+  }
+  #experience .capability:nth-last-child(-n+2){
+    border-bottom:0!important;
+  }
+}
+
+@media(max-width:520px){
+  #experience .capability,
+  #experience .capability:nth-child(n){
+    min-height:32px!important;
+    border-right:0!important;
+    border-bottom:1px solid var(--line)!important;
+  }
+  #experience .capability:last-child{
+    border-bottom:0!important;
+  }
+}
+
+
+/* =========================================================
+   V36 SIMPLE SKILL BUBBLES
+   Compact outlined pills inspired by the user's reference.
+   ========================================================= */
+
+#experience .skills-section{
+  margin-top:0!important;
+  padding-top:14px!important;
+}
+
+#experience .skills-heading{
+  margin-bottom:14px!important;
+}
+
+#experience .capabilities{
+  display:flex!important;
+  flex-wrap:wrap!important;
+  justify-content:flex-start!important;
+  align-items:center!important;
+  gap:8px!important;
+  width:100%!important;
+  max-width:760px!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+}
+
+#experience .capability,
+#experience .capability:nth-child(n){
+  position:static!important;
+  display:inline-flex!important;
+  flex:0 0 auto!important;
+  width:auto!important;
+  min-width:0!important;
+  min-height:0!important;
+  height:auto!important;
+  margin:0!important;
+  padding:7px 18px!important;
+  align-items:center!important;
+  justify-content:center!important;
+  text-align:center!important;
+  white-space:nowrap!important;
+  font-family:'DM Sans',sans-serif!important;
+  font-size:11px!important;
+  font-style:normal!important;
+  font-weight:500!important;
+  line-height:1!important;
+  letter-spacing:-.01em!important;
+  color:var(--ink)!important;
+  background:transparent!important;
+  border:1px solid var(--taupe)!important;
+  border-radius:999px!important;
+  transform:none!important;
+}
+
+/* No singled-out pink skill in this cleaner treatment. */
+#experience .capability:nth-child(5){
+  color:var(--ink)!important;
+  font-weight:500!important;
+}
+
+#experience{
+  padding-bottom:30px!important;
+}
+
+@media(max-width:700px){
+  #experience .capabilities{
+    max-width:100%!important;
+    gap:7px!important;
+  }
+  #experience .capability,
+  #experience .capability:nth-child(n){
+    padding:7px 14px!important;
+    white-space:normal!important;
+  }
+}
+
+
+/* =========================================================
+   V39 — V36 preserved, with natural bubbles fitting in 2 rows.
+   No grid, no equal-width bubbles, no redesign.
+   ========================================================= */
+
+#experience .capabilities{
+  display:flex!important;
+  flex-wrap:wrap!important;
+  justify-content:flex-start!important;
+  align-items:center!important;
+  column-gap:7px!important;
+  row-gap:8px!important;
+  width:100%!important;
+  max-width:none!important;
+  margin:0!important;
+  padding:0!important;
+}
+
+/* Preserve natural V36 pill widths, just trim horizontal padding
+   enough for all 12 to wrap naturally into two rows on desktop. */
+#experience .capability,
+#experience .capability:nth-child(n){
+  flex:0 0 auto!important;
+  width:auto!important;
+  min-width:0!important;
+  padding-left:13px!important;
+  padding-right:13px!important;
+  white-space:nowrap!important;
+}
+
+@media(max-width:700px){
+  #experience .capabilities{
+    max-width:100%!important;
+    column-gap:7px!important;
+    row-gap:7px!important;
+  }
+  #experience .capability,
+  #experience .capability:nth-child(n){
+    padding-left:12px!important;
+    padding-right:12px!important;
+    white-space:normal!important;
+  }
+}
+
 </style>
 </head>
 
@@ -2091,6 +3305,7 @@ section.work:has(.feature){
       <div class="stat-label">Shares on a single post</div>
     </div>
   </div>
+  <p class="metrics-note">Snapshot from Aug 4 to Aug 31, 2026. These numbers are evolving quickly as new content goes live.</p>
 </section>
 
 <main id="work">
@@ -2358,7 +3573,12 @@ section.work:has(.feature){
       </p>
     </div>
 
-    <div class="capabilities">
+    <div class="skills-section">
+      <div class="skills-heading">
+        <span class="skills-kicker">Skills &amp; perspective</span>
+        <p class="skills-intro">A collection of the experience I bring to beauty, wellness and lifestyle content.</p>
+      </div>
+      <div class="capabilities">
       <span class="capability">Beauty Product Development</span>
       <span class="capability">Nutrition &amp; Food</span>
       <span class="capability">Wellness Content</span>
@@ -2367,14 +3587,11 @@ section.work:has(.feature){
       <span class="capability">Competitive Research</span>
       <span class="capability">Travel Storytelling</span>
       <span class="capability">Product Storytelling</span>
-      <span class="capability">Sensory Evaluation</span>
       <span class="capability">Content Creation</span>
       <span class="capability">Concept Development</span>
-      <span class="capability">Consumer Insights</span>
-      <span class="capability">Social-First Creative</span>
-      <span class="capability">Trend Forecasting</span>
       <span class="capability">Brand Storytelling</span>
       <span class="capability">Content Strategy</span>
+    </div>
     </div>
   </div>
 </section>
@@ -2391,7 +3608,7 @@ section.work:has(.feature){
     <div class="footer-contact">
       <span class="footer-social">Find me <em>@avaarabian</em> on TikTok + Instagram</span>
       <span class="footer-contact-sep">•</span>
-      <a class="footer-email" href="mailto:avaalexarabian@gmail.com">Say hello</a>
+      <a class="footer-email" href="mailto:avaalexarabian@gmail.com">avaalexarabian@gmail.com</a>
     </div>
   </div>
 
