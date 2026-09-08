@@ -3300,6 +3300,39 @@ section.work:has(.feature){
   }
 }
 
+
+/* Gifted & PR: 6 pieces in a tight 3 x 2 layout. */
+#gifted .grid{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  max-width:900px!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+  column-gap:10px!important;
+  row-gap:34px!important;
+  align-items:start!important;
+}
+#gifted .video-card:nth-child(n){
+  grid-column:auto!important;
+  width:auto!important;
+  justify-self:stretch!important;
+}
+@media(max-width:800px){
+  #gifted .grid{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    max-width:100%!important;
+    column-gap:14px!important;
+  }
+  #gifted .video-card:nth-child(n){
+    grid-column:auto!important;
+    width:auto!important;
+    justify-self:stretch!important;
+  }
+}
+@media(max-width:520px){
+  #gifted .grid{grid-template-columns:1fr!important;}
+}
+
 </style>
 </head>
 
@@ -3576,10 +3609,22 @@ section.work:has(.feature){
 
     <article class="video-card">
       <div class="video-frame"><div class="video-inner">
+        <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@avaarabian/video/7682120101641899278" data-video-id="7682120101641899278"><section></section></blockquote>
+      </div></div>
+      <div class="video-caption">
+        <p class="video-title"><span class="video-number">02</span>Espoir Cushion Foundation</p>
+        <div class="video-tags"><span class="tag">PR</span><span class="tag">Beauty</span><span class="tag">Brand Feature</span></div>
+        <a class="text-link" href="https://www.tiktok.com/@avaarabian/video/7682120101641899278" target="_blank" rel="noopener">View TikTok ↗</a>
+      </div>
+    </article>
+
+
+    <article class="video-card">
+      <div class="video-frame"><div class="video-inner">
         <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@avaarabian/video/7672767456779209997" data-video-id="7672767456779209997"><section></section></blockquote>
       </div></div>
       <div class="video-caption">
-        <p class="video-title"><span class="video-number">02</span>Quince August 2026 Campaign</p>
+        <p class="video-title"><span class="video-number">03</span>Quince August 2026 Campaign</p>
         <div class="video-tags"><span class="tag">Gifted</span><span class="tag">Fashion</span></div>
         <div class="video-actions"><a class="text-link" href="https://www.tiktok.com/@avaarabian/video/7672767456779209997" target="_blank" rel="noopener">View TikTok ↗</a></div>
       </div>
@@ -3590,7 +3635,7 @@ section.work:has(.feature){
         <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@avaarabian/video/7672884132770286861" data-video-id="7672884132770286861"><section></section></blockquote>
       </div></div>
       <div class="video-caption">
-        <p class="video-title"><span class="video-number">03</span>Hydrafacial NYC Vlog</p>
+        <p class="video-title"><span class="video-number">04</span>Hydrafacial NYC Vlog</p>
         <div class="video-tags"><span class="tag">Gifted</span><span class="tag">Beauty</span><span class="tag">Experience</span></div>
         <div class="video-actions"><a class="text-link" href="https://www.tiktok.com/@avaarabian/video/7672884132770286861" target="_blank" rel="noopener">View TikTok ↗</a></div>
       </div>
@@ -3601,7 +3646,7 @@ section.work:has(.feature){
         <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@avaarabian/video/7674399333730618638" data-video-id="7674399333730618638"><section></section></blockquote>
       </div></div>
       <div class="video-caption">
-        <p class="video-title"><span class="video-number">04</span>Flora Members Yoga Class</p>
+        <p class="video-title"><span class="video-number">05</span>Flora Members Yoga Class</p>
         <div class="video-tags"><span class="tag">Gifted</span><span class="tag">Wellness</span><span class="tag">Event Coverage</span></div>
         <div class="video-actions"><a class="text-link" href="https://www.tiktok.com/@avaarabian/video/7674399333730618638" target="_blank" rel="noopener">View TikTok ↗</a></div>
       </div>
@@ -3612,7 +3657,7 @@ section.work:has(.feature){
         <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@avaarabian/video/7663090637146721549" data-video-id="7663090637146721549"><section></section></blockquote>
       </div></div>
       <div class="video-caption">
-        <p class="video-title"><span class="video-number">05</span>Beauty of Joseon</p>
+        <p class="video-title"><span class="video-number">06</span>Beauty of Joseon</p>
         <div class="video-tags"><span class="tag">Gifted</span><span class="tag">Skincare</span></div>
         <div class="video-actions"><a class="text-link" href="https://www.tiktok.com/@avaarabian/video/7663090637146721549" target="_blank" rel="noopener">View TikTok ↗</a></div>
       </div>
